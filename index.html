@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24h Stories - Instagram Stories Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1><i class="fas fa-history"></i> 24h Stories</h1>
+            <p class="app-subtitle">Historias que desaparecen después de 24 horas</p>
+        </header>
+
+        <section class="stories-container">
+            <h2 class="section-title">Tus Historias</h2>
+            <div class="stories-list" id="storiesList">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>No hay historias aún</h3>
+                    <p>Agrega tu primera historia haciendo clic en el botón +</p>
+                </div>
+            </div>
+            <div class="add-story-btn-container">
+                <button class="add-story-btn" id="addStoryBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Agregar Historia</span>
+                </button>
+            </div>
+        </section>
+        <div class="modal" id="uploadModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-image"></i> Crear Nueva Historia</h3>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h4>Arrastra y suelta una imagen aquí</h4>
+                        <p>o haz clic para seleccionar un archivo</p>
+                        <p class="file-info">Máximo: 1080x1920px | Formatos: JPG, PNG, GIF</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <button class="btn-select" id="selectImageBtn">Seleccionar Imagen</button>
+                    </div>
+                    
+                    <div class="image-preview-container" id="previewContainer" style="display: none;">
+                        <div class="image-preview-header">
+                            <h4>Vista previa</h4>
+                            <button class="btn-change" id="changeImageBtn">Cambiar imagen</button>
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                        <div class="preview-actions">
+                            <button class="btn-secondary" id="cancelUploadBtn">Cancelar</button>
+                            <button class="btn-primary" id="uploadBtn">Publicar Historia</button>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text">Procesando imagen...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="story-viewer" id="storyViewer">
+            <div class="viewer-header">
+                <div class="progress-bars" id="progressBars"></div>
+                <div class="viewer-controls">
+                    <button class="viewer-close" id="closeViewer">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="story-content">
+                <div class="story-image-container">
+                    <img id="currentStoryImage" src="" alt="Story">
+                    <div class="story-info">
+                        <div class="story-time" id="storyTime"></div>
+                        <div class="story-counter" id="storyCounter"></div>
+                    </div>
+                </div>
+                
+                <div class="navigation-controls">
+                    <button class="nav-btn prev-btn" id="prevStoryBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="nav-btn next-btn" id="nextStoryBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="swipe-hint">
+                    <i class="fas fa-hand-point-up"></i>
+                    <p>Desliza para cambiar de historia</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="instructions">
+            <h3><i class="fas fa-info-circle"></i> Cómo funciona</h3>
+            <div class="instructions-grid">
+                <div class="instruction-card">
+                    <div class="instruction-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h4>Agrega Historias</h4>
+                    <p>Haz clic en el botón + para subir una imagen desde tu dispositivo.</p>
+                </div>
+                <div class="instruction-card">
+                    <div class="instruction-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>24 Horas</h4>
+                    <p>Cada historia desaparecerá automáticamente después de 24 horas.</p>
+                </div>
+                <div class="instruction-card">
+                    <div class="instruction-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h4>Visualiza</h4>
+                    <p>Haz clic en cualquier historia para verla con una barra de progreso.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <button class="btn-clear-storage" id="clearStorageBtn">
+                <i class="fas fa-trash-alt"></i> Limpiar todas las historias
+            </button>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
